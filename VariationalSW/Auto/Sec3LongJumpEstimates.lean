@@ -6,12 +6,12 @@ Authors: Claude
 module
 
 public import VariationalSW.Auto.Sec1Introduction
-public import VariationalSW.Auto.JonesSeegerWrightJumpInequality
-public import VariationalSW.Auto.CalderonZygmund
-public import VariationalSW.Auto.VectorValuedCalderonZygmund
-public import VariationalSW.Auto.LittlewoodPaleyInequality
-public import VariationalSW.Auto.OscillatoryIntegralEstimates
-public import VariationalSW.Auto.MarcinkiewiczInterpolation
+public import LeanMath.Auto.JonesSeegerWrightJumpInequality
+public import LeanMath.Auto.CalderonZygmund
+public import LeanMath.Auto.VectorValuedCalderonZygmund
+public import LeanMath.Auto.LittlewoodPaleyInequality
+public import LeanMath.Auto.OscillatoryIntegralEstimates
+public import LeanMath.Auto.MarcinkiewiczInterpolation
 
 /-!
 # Section 3 of Guo–Roos–Yung: long jump estimates
@@ -60,6 +60,10 @@ argument (no Fefferman–Stein is needed). Only `α > 1` is treated (the paper a
 
 namespace Auto
 
+open Auto.CalderonZygmund Auto.HardyLittlewoodMaximal Auto.JonesSeegerWrightJumpInequality
+open Auto.KhintchineInequality Auto.LepingleInequality Auto.LittlewoodPaleyInequality
+open Auto.MarcinkiewiczInterpolation Auto.OscillatoryIntegralEstimates
+open Auto.VectorValuedCalderonZygmund
 open MeasureTheory Complex Filter Set FourierTransform
 open scoped ENNReal NNReal Topology Real Convolution SchwartzMap
 
@@ -1182,7 +1186,8 @@ theorem LjKernel.norm_fourier_sq_le {ψ : Rn n → ℂ} {R B₀ D : ℝ} (h : Lj
 /-- **Dilates stay in the kernel class**: `ψ_j = 2^{jn} ψ(2^j ·)` belongs to the class with
 `R' = 2^{-j} R`, `B₀' = B₀`, `D' = 2^j D`. -/
 theorem LjKernel.dilate {ψ : Rn n → ℂ} {R B₀ D : ℝ} (h : LjKernel n ψ R B₀ D)
-    (j : ℤ) : LjKernel n (Auto.lpDilate n ψ j) ((2 : ℝ) ^ (-j) * R) B₀ ((2 : ℝ) ^ j * D) := by
+    (j : ℤ) : LjKernel n (Auto.LittlewoodPaleyInequality.lpDilate n ψ j) ((2 : ℝ) ^ (-j) * R) B₀
+      ((2 : ℝ) ^ j * D) := by
   have h2j : (0 : ℝ) < 2 ^ j := zpow_pos two_pos j
   have hscale : ∀ g : Rn n → ℝ≥0∞, ∫⁻ x, ENNReal.ofReal ((2 : ℝ) ^ (j * n)) * g ((2 : ℝ) ^ j • x)
       = ∫⁻ w, g w := by

@@ -45,6 +45,10 @@ Thm 5.2 (Hardy space `H¹`, complex interpolation). This also repairs the source
 
 namespace Auto
 
+open Auto.CalderonZygmund Auto.CarlesonSjolinL4 Auto.FeffermanSteinInequality
+open Auto.HardyLittlewoodMaximal Auto.LittlewoodPaleyInequality Auto.MarcinkiewiczInterpolation
+open Auto.OscillatoryIntegralEstimates Auto.SeegerLocalizedMultipliers
+open Auto.VectorValuedCalderonZygmund
 open MeasureTheory Complex Filter Set
 open scoped ENNReal NNReal SchwartzMap
 

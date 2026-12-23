@@ -6,10 +6,10 @@ Authors: Claude
 module
 
 public import VariationalSW.Auto.Sec3LongJumpEstimates
-public import VariationalSW.Auto.FeffermanSteinInequality
-public import VariationalSW.Auto.HardyLittlewoodMaximal
-public import VariationalSW.Auto.LittlewoodPaleyInequality
-public import VariationalSW.Auto.RestrictedTypeInterpolation
+public import LeanMath.Auto.FeffermanSteinInequality
+public import LeanMath.Auto.HardyLittlewoodMaximal
+public import LeanMath.Auto.LittlewoodPaleyInequality
+public import LeanMath.Auto.RestrictedTypeInterpolation
 public import VariationalSW.Auto.Sec4ShortJumpEstimatesLargeP
 public import VariationalSW.Auto.Sec5ShortJumpEstimatesSmallP
 
@@ -70,6 +70,11 @@ is continuous (Weierstrass M-test), so the supremum is lower semicontinuous.
 
 namespace Auto
 
+open Auto.CalderonZygmund Auto.CarlesonSjolinL4 Auto.FeffermanSteinInequality
+open Auto.HardyLittlewoodMaximal Auto.JonesSeegerWrightJumpInequality Auto.KhintchineInequality
+open Auto.LepingleInequality Auto.LittlewoodPaleyInequality Auto.MarcinkiewiczInterpolation
+open Auto.OscillatoryIntegralEstimates Auto.RestrictedTypeInterpolation
+open Auto.SeegerLocalizedMultipliers Auto.VectorValuedCalderonZygmund
 open MeasureTheory Complex Filter Set
 open scoped ENNReal NNReal Topology Convolution SchwartzMap
 

@@ -8,6 +8,11 @@ autoImplicit = false
 weak.linter.mathlibStandardSet = true
 
 [[require]]
+name = "lean-math"
+git = "https://github.com/roos-j/lean-math.git"
+rev = "bf648e2cb6eb13cfde7b36ee333f884d7875accd"
+
+[[require]]
 name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.35.0-rc3"

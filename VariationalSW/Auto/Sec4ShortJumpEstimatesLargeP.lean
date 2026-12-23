@@ -6,11 +6,11 @@ Authors: Claude
 module
 
 public import VariationalSW.Auto.Sec1Introduction
-public import VariationalSW.Auto.LittlewoodPaleyInequality
-public import VariationalSW.Auto.FeffermanSteinInequality
-public import VariationalSW.Auto.OscillatoryIntegralEstimates
-public import VariationalSW.Auto.SeegerLocalizedMultipliers
-public import VariationalSW.Auto.CarlesonSjolin
+public import LeanMath.Auto.LittlewoodPaleyInequality
+public import LeanMath.Auto.FeffermanSteinInequality
+public import LeanMath.Auto.OscillatoryIntegralEstimates
+public import LeanMath.Auto.SeegerLocalizedMultipliers
+public import LeanMath.Auto.CarlesonSjolinL4
 
 /-!
 # Section 4 of Guo–Roos–Yung: short jump estimates for large p
@@ -76,6 +76,10 @@ bounds instead of Prop 4.1 / Thm 1.6; smooth dyadic pieces).
 
 namespace Auto
 
+open Auto.CalderonZygmund Auto.CarlesonSjolinL4 Auto.FeffermanSteinInequality
+open Auto.HardyLittlewoodMaximal Auto.LittlewoodPaleyInequality Auto.MarcinkiewiczInterpolation
+open Auto.OscillatoryIntegralEstimates Auto.SeegerLocalizedMultipliers
+open Auto.VectorValuedCalderonZygmund
 open MeasureTheory Complex Filter Set FourierTransform
 open scoped ENNReal NNReal Topology SchwartzMap RealInnerProductSpace Convolution ComplexConjugate
 

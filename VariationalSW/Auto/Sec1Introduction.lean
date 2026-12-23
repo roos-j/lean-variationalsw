@@ -6,7 +6,7 @@ Authors: Claude
 module
 
 public import Mathlib
-public import VariationalSW.Auto.MarcinkiewiczInterpolation
+public import LeanMath.Auto.MarcinkiewiczInterpolation
 
 /-!
 # Section 1 of Guo–Roos–Yung: definitions and elementary lemmas
@@ -32,6 +32,7 @@ operators to `L^p` by difference operators, the Sobolev-type embedding for varia
 
 namespace Auto
 
+open Auto.MarcinkiewiczInterpolation
 open MeasureTheory Complex Filter Set
 open scoped ENNReal NNReal Topology
 
