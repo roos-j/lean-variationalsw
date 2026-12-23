@@ -12,10 +12,10 @@ Discrepancies: `automation/ErrorReport.md`.
   First commit/push done 2026-10-02: commit `219a73e` on `main`, pushed to `origin`
   (`https://github.com/roos-j/lean-variationalsw.git`, remote added by the user; the remote also has a
   `master` branch at the same commit, left untouched). Remaining: one commit+push after completion.
-- (R2, 2026-10-02T07:24:36-04:00, raw entry R2) Reuse code from the user's sibling projects
-  (`~/Dev/lean-spherical`, `~/Dev/lean-discretesw`, `~/Dev/lean-lt-carleson`, `~/Dev/lean-sparse`, …) by
-  **copying** the needed files into `VariationalSW/Auto/` (adapted: one file per reusable theorem,
-  namespace `Auto`, required header); no Lake dependency on them.
+- (R6, 2026-12-23T01:40:52-05:00, raw entry R6; replaces the rule of R2 to copy files from sibling projects)
+  General-purpose dependencies live in lean-math and are used through a Lake dependency: `lakefile.toml`
+  requires `lean-math` at a pinned revision. Import only the `LeanMath.Auto.*` modules needed, not
+  `LeanMath`. The authorization to commit and push in R6 is for this move only.
 - (R4, 2026-10-02T18:08:21-04:00, raw entry R4) One-off: remove the stray scratch file `T1.lean`, fix all compiler and linter
   warnings, then commit and push again.
 - (R3, 2026-10-02T07:25:08-04:00, raw entry R3) Ask no further questions; decide autonomously and only stop when completely done.
@@ -31,9 +31,9 @@ Discrepancies: `automation/ErrorReport.md`.
   (b) for n ≥ 2, p ∈ (2n/(2n-1),∞): `‖λ √N_λ{𝓗^{(u)}f : u ∈ ℝ}‖_p ≤ C‖f‖_p`, C independent of λ > 0.
   `C` depends on n, α, p, r (and the kernel Ω), not on f. `f` ranges over Schwartz functions (a priori bounds).
   Plus the full dependency closure of its proof (Sections 1–5, 7, and the cited results they use).
-- **Excluded (interpretation):** Theorem 1.2 (sharpness; the paper verifies it only for n = 1, K = 1/t, α = 2),
-  Theorem 1.6 beyond the case n = 1 actually used, Section 8 (alternative proof of local smoothing via
-  decoupling), Section 9 (Krause–Lacey application), the `sgn(t)|t|^α` remark.
+- **Added targets (R5):** Theorem 1.2 (`\label{170712thm1.2}`) and Theorem 1.6 (`\label{180320thm1.6}`, all dimensions
+  n >= 1, as stated), with the dependency closure of their proofs.
+- **Excluded (interpretation):** the separate Section 9 (Krause-Lacey application), the `sgn(t)|t|^α` remark.
 
 ## Files and conventions
 
@@ -49,10 +49,36 @@ Discrepancies: `automation/ErrorReport.md`.
   Theorem 1.1). §1 is split in two because its statements are proved from §3–§5 (acyclic imports); §2 has no
   file because its content is used only through the reusable prerequisites and the §1 embedding lemma.
   Splits only per the skill's source-section rule (files named after the paper's sections) or the
-  reusable-prerequisite rule (one file per substantial general theorem directly in `VariationalSW/Auto/`).
+  reusable-prerequisite rule (one file per substantial general theorem directly in `VariationalSW/Auto/`;
+  since R6 such files belong to lean-math).
 - Header: copyright holder Joris Roos (user's git identity; author of the source), `Authors: Claude`.
 - Build: `lake build`; single file: `lake env lean VariationalSW/Auto/SharpVariationNorm.lean`.
 - Commit format: one-line `[claude] …` subject plus trailer `Co-authored-by: Claude <noreply@anthropic.com>`.
+
+## Theorems 1.2 and 1.6 (R5, 2026-12-23T00:12:50-05:00)
+
+Decisions:
+- Theorem 1.2 carries the hypothesis `∃ x ≠ 0, Ω x ≠ 0` (the statement is false for Ω = 0).
+- Theorem 1.6 is proved in all dimensions, for Schwartz functions, with Mathlib's Fourier normalisation
+  (2π inserted so that the operators are `e^{itD^γ}` and `(I-Δ)^{s/2}`).
+- `sources/` is in `.gitignore` and not tracked; the files stay local.
+- The user authorized one commit and push of Theorems 1.2 and 1.6 on 2026-12-23.
+
+Files (in `VariationalSW/Auto/`, namespace `Auto`): `Sec6Counterexample.lean` (Theorem 1.2); `Sec8Reduction.lean`
+(Theorem 1.6 from the unit-frequency local smoothing estimate), `Sec8Caps.lean`, `Sec8Broad.lean`, `Sec8Narrow.lean`,
+`Sec8LocalSmoothing.lean` (that estimate, and Theorem 1.6). From lean-math (`LeanMath/Auto/`): `MultilinearKakeya`,
+`MultilinearRestriction`, `MultilinearRestriction2`, `EllipticPhases`, `EllipticDecouplingSupport`, `EllipticDecoupling`.
+
+Route for Theorem 1.2: test functions at frequency scale R^{α-1} evaluated at |x| ~ R, where
+`𝓗^{(u)}f(x) = e^{iu|x|^α}K(x)·λ^{-n} + small`; no stationary phase.
+
+State (2026-12-23T00:35:57-05:00): Theorem 1.2 is proved (`Auto.IsHomogeneousCZKernel.thm_1_2`); module build succeeded and
+`#print axioms` reports only propext, Classical.choice, Quot.sound.
+
+Route for Theorem 1.6: with `k = ⌊(n-1)/3⌋`, `d = n-k-1`, the critical exponent is `p_* = 2(n+k+3)/(n+k+1)
+<= 2(d+1)/d`. Multilinear Kakeya -> multilinear restriction -> decoupling for `2 <= p <= 2(d+1)/d` (Bourgain-Guth)
+-> local smoothing (Bourgain-Guth induction) -> interpolation with L^∞ for large p. Neither the full
+Bourgain-Demeter theorem nor Rogers-Seeger is needed. Order: Theorem 1.2, then F1-F7 of the ledger.
 
 ## Settled decisions
 
@@ -107,3 +133,5 @@ rescaled copies `T_{u,j}`; `A_s` = bound of `g ↦ ‖T_u g‖_{L²_u(I)}` on `L
 - 2026-10-02T18:11:39-04:00 (R4): removed `T1.lean`; removed unused hypotheses of private helpers in `SteinInterpolation.lean`;
   normalized line endings to LF; `lake build` (8979 jobs) has no compiler or linter warnings; axioms unchanged.
 - Remaining per R1: the completion commit and push (done in the same session as this record).
+
+State (2026-12-23T04:37:59-05:00): Theorem 1.6 is proved (`Auto.thm_1_6`). Full `lake build` succeeded (8993 jobs).

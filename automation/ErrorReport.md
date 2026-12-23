@@ -50,3 +50,12 @@ Source: arXiv:1710.10988v3 (`sources/variational-sw.tex`). Proof route: `instruc
 - 2026-10-02T16:05:19-04:00 — Stein–Wainger (`170712e1.5`) and Theorem 1.1: proved for `α > 1` (as in Theorem 1.1); the paper's (1.5) is
   cited for general phases. Constants depend on `n, α, p, r` and the kernel `Ω` (the paper's "C depends on
   n, α, p, r" with `K` fixed). Resolved.
+- 2026-12-23T00:12:50-05:00 — §1, Theorem 1.2. The statement needs Ω ≢ 0 (for Ω = 0 the left-hand side vanishes). Resolution: hypothesis added.
+- 2026-12-23T00:12:50-05:00 — §6. Only n=1, K=1/t, α=2 is verified ("the general case can be treated in the same manner"). Resolution: the general case is proved.
+- 2026-12-23T00:12:50-05:00 — §6, main term. The phase is `2^{2k}(x̃ξ - ξ²/(4u))`, so the stationary point is `ξ = 2ux̃ ∈ [2,8]` for `x̃, u ∈ [1,2]`, outside `supp φ ⊂ {1/2 <= |ξ| <= 2}`: the lower bound fails on `[2^k, 2^{k+1}]` as written (hidden by `c_0 = c_1 = 1`; in fact `c_1 = -1/4`). Resolution: different x-range; no stationary phase.
+- 2026-12-23T00:12:50-05:00 — §8, (`elliptic`). The class controls only C²; uniform constants need C^N bounds and a normalisation closed under rescaling. Resolution planned (F3).
+- 2026-12-23T00:12:50-05:00 — §8, Cases 1-3. They are phrased with subspaces in ξ, but transversality concerns the normals `(-∇φ,1)`; for non-quadratic φ the degenerate set is `∇φ^{-1}(affine hyperplane)`. Repair planned: near `{∂_vφ = c}` the surface is within `O(K^{-2})` of the cylinder over `min_s(φ(ξ'+sv) - cs)`.
+- 2026-12-23T00:12:50-05:00 — §8. "Subspace" / "linear subspace" must be "affine subspace".
+- 2026-12-23T00:12:50-05:00 — §8. Low frequencies are omitted in the passage from (`170713a.2`) to Theorem 1.6.
+- 2026-12-23T00:12:50-05:00 — §8. Local constancy is used heuristically (details deferred to a reference).
+- 2026-12-23T00:12:50-05:00 — §8 and introduction, typos: `K_n^{2pn}` vs `K_n^{2n}` in the Case 2 sum; `γ_0` for `q_0`.

@@ -10,6 +10,12 @@ public import VariationalSW.Auto.Sec3LongJumpEstimates
 public import VariationalSW.Auto.Sec4ShortJumpEstimatesLargeP
 public import VariationalSW.Auto.Sec5ShortJumpEstimatesSmallP
 public import VariationalSW.Auto.SharpVariationNorm
+public import VariationalSW.Auto.Sec6Counterexample
+public import VariationalSW.Auto.Sec8Reduction
+public import VariationalSW.Auto.Sec8Caps
+public import VariationalSW.Auto.Sec8Broad
+public import VariationalSW.Auto.Sec8Narrow
+public import VariationalSW.Auto.Sec8LocalSmoothing
 
 /-!
 # VariationalSW

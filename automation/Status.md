@@ -11,82 +11,85 @@ complete | Thm 1.1 (`main`), second display | `‖λ√N_λ{𝓗^{(u)}f : u ∈ 
 
 ## Reusable prerequisites
 
-### Marcinkiewicz interpolation — `VariationalSW/Auto/MarcinkiewiczInterpolation.lean`
+These files are no longer part of this repository: they are imported from the Lake dependency lean-math
+(R6, see `instructions.md`).
+
+### Marcinkiewicz interpolation — `LeanMath/Auto/MarcinkiewiczInterpolation.lean` (lean-math)
 Justification: needed for all weak-to-strong interpolations (§3, §4, Stein–Wainger); absent from Mathlib; named textbook theorem; sublinear operators on truncation-closed classes over general measure spaces; copied from lean-discretesw (user R2).
 
 complete | Marcinkiewicz interpolation theorem (Stein–Weiss V.2) | weak (a,a) + weak (b,b) ⇒ strong (p,p), sublinear; L^∞ endpoint variant | 2026-10-02T07:49:24-04:00
 
-### Hardy–Littlewood maximal theorem — `VariationalSW/Auto/HardyLittlewoodMaximal.lean`
+### Hardy–Littlewood maximal theorem — `LeanMath/Auto/HardyLittlewoodMaximal.lean` (lean-math)
 Justification: needed for (`est1`), (`est2`), Fefferman–Stein and CZ theory; absent from Mathlib; named textbook theorem; doubling metric measure spaces, Euclidean cube version; copied from lean-discretesw (user R2).
 
 complete | Hardy–Littlewood maximal theorem (Stein HA I.3) | weak (1,1) and L^p, p > 1 | 2026-10-02T07:49:24-04:00
 
-### Calderón–Zygmund theorem — `VariationalSW/Auto/CalderonZygmund.lean`
+### Calderón–Zygmund theorem — `LeanMath/Auto/CalderonZygmund.lean` (lean-math)
 Justification: needed for the p.v. operator, truncations and square functions (§3, Stein–Wainger); absent from Mathlib; named textbook theorem; convolution kernels on ℝⁿ with gradient and L²/Fourier bounds; copied from lean-discretesw (user R2).
 
 complete | Calderón–Zygmund theorem (Stein HA I.5) | weak (1,1) and L^p bounds for CZ convolution operators | 2026-10-02T07:49:24-04:00
 
-### Khintchine inequality — `VariationalSW/Auto/KhintchineInequality.lean`
+### Khintchine inequality — `LeanMath/Auto/KhintchineInequality.lean` (lean-math)
 Justification: needed for the martingale square function (Lépingle, §2.1) and ℓ²-valued extensions; absent from Mathlib; named textbook theorem; Hilbert-space-valued, with Marcinkiewicz–Zygmund corollary; copied from lean-discretesw (user R2).
 
 complete | Khintchine inequality (Stein SI App. D) | upper/lower Rademacher moment bounds; ℓ²-valued extension of bounded operators | 2026-10-02T07:49:24-04:00
 
-### Riesz–Thorin and Stein interpolation — `VariationalSW/Auto/SteinInterpolation.lean`
+### Riesz–Thorin and Stein interpolation — `LeanSpherical/Auto/SteinInterpolation.lean` (lean-spherical)
 Justification: needed for interpolating single-scale and oscillatory-integral bounds (§4); absent from Mathlib; named textbook theorems; operators on simple functions between σ-finite spaces; copied from lean-spherical (user R2).
 
 complete | Riesz–Thorin theorem; Stein's analytic interpolation (Stein–Weiss V.1, V.4) | complex interpolation of L^p bounds | 2026-10-02T07:49:24-04:00
 
-### Lépingle's jump inequality — `VariationalSW/Auto/LepingleInequality.lean`
+### Lépingle's jump inequality — `LeanMath/Auto/LepingleInequality.lean` (lean-math)
 Justification: needed for Prop 2.1 (JSW) hence Prop 1.4 and both parts of Thm 1.1; absent from Mathlib (no martingale jump/variation inequalities); a named theorem (Lépingle 1976, Pisier–Xu 1988); stated for the dyadic martingale on ℝⁿ, all 1 < p < ∞, uniform in λ.
 
 complete | Lépingle's inequality (JSW §2), dyadic martingale transforms | L² and weak (1,1) bounds for predictable martingale transforms | 2026-10-02T08:42:21-04:00
 complete | Lépingle's inequality, stopping-time reduction | `λ²N_λ ≲ ∑_k |E_{τ_k}f - E_{τ_{k-1}}f|²`, Khintchine | 2026-10-02T08:42:21-04:00
 complete | Lépingle's inequality | `‖λ√N_λ(E_j f)‖_p ≲ ‖f‖_p`, 1 < p < ∞ | 2026-10-02T08:42:21-04:00
 
-### Benedek–Calderón–Panzone theorem — `VariationalSW/Auto/VectorValuedCalderonZygmund.lean`
+### Benedek–Calderón–Panzone theorem — `LeanMath/Auto/VectorValuedCalderonZygmund.lean` (lean-math)
 Justification: needed for ℓ²-valued square functions (§3, JSW comparison, Littlewood–Paley), Fefferman–Stein and the Seeger-type bounds; absent from Mathlib and from the copied scalar CZ file; named textbook theorem (Grafakos §5.6); operator-valued integrable convolution kernels between Banach spaces, Hilbert-space duality for p ≥ 2.
 
 complete | Benedek–Calderón–Panzone, CZ decomposition for vector-valued f | weak (1,1) from L² bound + Hörmander condition | 2026-10-02T08:30:09-04:00
 complete | Benedek–Calderón–Panzone | strong (p,p), 1 < p ≤ 2 (Marcinkiewicz) | 2026-10-02T08:30:09-04:00
 complete | Benedek–Calderón–Panzone, Hilbert case | 2 ≤ p < ∞ by duality; finite ℓ²-valued square-function corollary | 2026-10-02T08:30:09-04:00
 
-### Carleson–Sjölin-type L⁴ estimate — `VariationalSW/Auto/CarlesonSjolin.lean`
+### Carleson–Sjölin-type L⁴ estimate — `LeanMath/Auto/CarlesonSjolinL4.lean` (lean-math)
 Justification: needed for Case 1 with n = 1 (replacing Thm 1.6 / Rogers–Seeger) and for the n = 1 Stein–Wainger single-scale maximal decay; absent from Mathlib; a named classical theorem (Carleson–Sjölin 1972, Hörmander 1973); stated for oscillatory integral operators `g ↦ ∫ e^{iλuΦ(x-y)} a(x-y,u) g(y) dy` on ℝ² with a nondegeneracy hypothesis.
 
 complete | Hörmander's L² lemma (Stein HA IX §1) | L² bound `λ^{-1/2}` | 2026-10-02T10:16:16-04:00
 complete | Carleson–Sjölin L⁴ argument (Stein HA IX §1) | `‖Tg‖₄ ≲ λ^{-1/2}(log λ)^C‖g‖₄` | 2026-10-02T10:16:16-04:00
 complete | interpolated L^q bounds | `2 ≤ q < ∞` | 2026-10-02T10:16:16-04:00
 
-### Fefferman–Stein vector-valued maximal inequality — `VariationalSW/Auto/FeffermanSteinInequality.lean`
+### Fefferman–Stein vector-valued maximal inequality — `LeanMath/Auto/FeffermanSteinInequality.lean` (lean-math)
 Justification: needed for (`est1`), (`est2`) and the §3 square functions without decay; absent from Mathlib; named textbook theorem (Stein HA II.1); ℓ²-valued, finite families, 1 < p < ∞, on ℝⁿ.
 
 complete | Fefferman–Stein, p ≤ 2 (CZ selection on |F|_ℓ², weak (1,1), Marcinkiewicz) | `‖(∑(Mf_i)²)^{1/2}‖_p ≲ ‖(∑|f_i|²)^{1/2}‖_p` | 2026-10-02T09:04:48-04:00
 complete | Fefferman–Stein weighted inequality, p ≥ 2 | `∫(Mf)²w ≲ ∫|f|²Mw`, duality | 2026-10-02T09:04:48-04:00
 
-### Jones–Seeger–Wright jump inequality for approximate identities — `VariationalSW/Auto/JonesSeegerWrightJumpInequality.lean`
+### Jones–Seeger–Wright jump inequality for approximate identities — `LeanMath/Auto/JonesSeegerWrightJumpInequality.lean` (lean-math)
 Justification: Prop 2.1 (cited JSW Thm 1.1) in the case used, (`eq:Sk_jump`); absent from Mathlib; a named theorem (Jones–Seeger–Wright 2008); stated for dilates `φ_j = 2^{jn}φ(2^j·)` of a Schwartz function with integral 1, all 1 < p < ∞, uniformly in λ.
 
 complete | JSW, comparison with the dyadic martingale | `‖(∑_j|φ_j*g - E_j g|²)^{1/2}‖_p ≲ ‖g‖_p` (L², weak (1,1), duality) | 2026-10-02T10:02:41-04:00
 complete | JSW Thm 1.1 for `σ = φ dx` | `‖λ√N_λ(φ_j*g)‖_p ≲ ‖g‖_p` from Lépingle and the jump comparison | 2026-10-02T10:02:41-04:00
 
-### Seeger's theorem on operators with localized bounds, vector-valued — `VariationalSW/Auto/SeegerLocalizedMultipliers.lean`
+### Seeger's theorem on operators with localized bounds, vector-valued — `LeanMath/Auto/SeegerLocalizedMultipliers.lean` (lean-math)
 Justification: replaces Prop 4.2 (`prop:Seeger88`, Seeger 1988 Thm 1, vector-valued variant of JSW p. 6737) in the form needed for Case 1 for all 1 < p < ∞ (the paper's version covers only p ≥ 2, see `ErrorReport.md`); absent from Mathlib; a named theorem; stated for dilated L²(U)-valued kernel families with L², L¹ (resp. L^∞) bounds and CZ-type tail/smoothness bounds.
 
 complete | Seeger-type theorem, 1 < p ≤ 2 | weak (1,1) with constant `≲ A₁ log(2+B/A₁) + A₂`, Marcinkiewicz | 2026-10-02T10:31:09-04:00
 complete | Seeger-type theorem, 2 ≤ p < ∞ | dual weak (1,1) with `A_∞`, duality | 2026-10-02T10:31:09-04:00
 
-### Interpolation of restricted strong type — `VariationalSW/Auto/RestrictedTypeInterpolation.lean`
+### Interpolation of restricted strong type — `LeanMath/Auto/RestrictedTypeInterpolation.lean` (lean-math)
 Justification: needed for Prop 1.5 at small p (replacing complex interpolation of `ℓ^r(V^r)`); absent from Mathlib; textbook theorem (Stein–Weiss V.3); sublinear nonnegative functionals on level-truncation-closed classes, σ-finite spaces.
 
 complete | Stein–Weiss V.3, restricted type interpolation | restricted strong type at p₀ < p₁ ⇒ strong type at p₀ < p < p₁ | 2026-10-02T09:22:12-04:00
 
-### Littlewood–Paley inequality — `VariationalSW/Auto/LittlewoodPaleyInequality.lean`
+### Littlewood–Paley inequality — `LeanMath/Auto/LittlewoodPaleyInequality.lean` (lean-math)
 Justification: needed for §3 (square functions with LP pieces Δ_k), (`est1`), (`est2`), and summing frequency-localized pieces in §4; absent from Mathlib; named textbook theorem (Stein SI IV.5); dilates of a mean-zero Schwartz function, finite index sets, 1 < p < ∞; with Stein's maximal-function majorization lemma.
 
 complete | Littlewood–Paley inequality (Stein SI IV.5) | `‖(∑_j|ψ_j*f|²)^{1/2}‖_p ≲ ‖f‖_p` | 2026-10-02T09:40:11-04:00
 complete | Stein SI III.2.2 | convolution with radially decreasing integrable majorant ≤ `A·Mf` | 2026-10-02T09:40:11-04:00
 
-### Decay estimates for oscillatory integrals — `VariationalSW/Auto/OscillatoryIntegralEstimates.lean`
+### Decay estimates for oscillatory integrals — `LeanMath/Auto/OscillatoryIntegralEstimates.lean` (lean-math)
 Justification: needed for Lemma 3.3 (`lem:ml`), the single-scale `A₂` bound (`eq:L2_mult_bound`) and Cases 2, 3 (`eq:multiplier_expansion2`); Mathlib has no multi-dimensional (non)stationary phase; textbook (Stein HA VIII §1–2); quantitative, uniform in parameters; strongly convex phases.
 
 complete | Stein HA VIII.1, nonstationary phase | `|∫e^{iΦ}a| ≲ μ^{-N}` when `|∇Φ| ≥ μ` | 2026-10-02T10:03:10-04:00
@@ -134,3 +137,30 @@ complete | §1, Prop 1.5 (`main2`), interpolation step | small p via `S_r ≤ S_
 complete | §1, Prop 1.5 (`main2`) | `‖S_r(𝓗f)‖_p ≲ ‖f‖_p`, r > p'/n, r > 2 (r ≥ 2 for n ≥ 2, p > 2n/(2n-1)) | 2026-10-02T16:05:19-04:00
 complete | §1, Thm 1.1 (`main`), second display | jump estimate | 2026-10-02T16:05:19-04:00
 complete | §1, Thm 1.1 (`main`), (`170614e1.2`) | variation-norm estimate | 2026-10-02T16:05:19-04:00
+
+## Theorems 1.2 and 1.6 (forward logical order)
+
+complete | §1, Thm 1.2 (`170712thm1.2`); §6 | `‖V^r{𝓗^{(u)}f}‖_p ≤ C‖f‖_p` fails for `r < p'/n` (Ω ≢ 0) | 2026-12-23T00:35:57-05:00
+done | §8 replacement, F1a (multilinear Kakeya) | (n+1)-linear Kakeya for tubes in ℝ^{n+1} with loss S^ε: Loomis-Whitney and induction on scales | 2026-12-23T00:33:35-05:00
+done | F1b | m-linear Kakeya, 2 <= m < n+1: induction on scales with a local Brascamp-Lieb inequality | 2026-12-23T00:33:35-05:00
+done | F2a (extension operator) | extension operator `extOp`, Plancherel on slices, weights, local constancy, far kernel decay, local orthogonality of caps | 2026-12-23T01:25:55-05:00
+done | F2a1 (localised cutoff) | band-limited cutoff, near/far splitting of L² data, slice masses bounded by a tube family | 2026-12-23T01:25:55-05:00
+done | F2b (multilinear restriction) | induction on scales `R -> R^{1/2}`: `multilinear_restriction`, `∫_{Q_R} ∏|E g_j|^{2/(m-1)} <= C δ^{-c} R^ε ∏‖g_j‖_2^{2/(m-1)}` for transverse caps | 2026-12-23T01:25:55-05:00
+done | F3 (class of phases) | `|ξ|²/2 + P`, small `C^N`; closed under parabolic rescaling and partial minimisation | 2026-12-23T01:05:08-05:00
+done | F4a (decoupling, multilinear part) | multilinear decoupling at `2 <= p <= 2(d+1)/d` from F2b | 2026-12-23T02:53:35-05:00
+done | F4b (decoupling) | Bourgain-Guth, induction on d and on the scale: ℓ^p decoupling, `2 <= p <= 2(d+1)/d` | 2026-12-23T02:53:35-05:00
+done | F4c | extension to `p > 2(d+1)/d` with loss `d(1/2+1/p_m)(p-p_m)` in `p`-th powers; range of `p` depends on `d` only (quantified before `ε`) | 2026-12-23T03:03:18-05:00
+done | F5a (§11 (i); replaces `0113e1.17`-`0113e1.19`) | one broad/narrow step with `m = d+2` in place of the iterated decomposition (`broad_narrow`) | 2026-12-23T03:26:48-05:00
+done | F5b (§8, `180320e1.30`) | parabolic rescaling of the cap terms | 2026-12-23T03:16:57-05:00
+done | F5c (§11 (iv)) | broad terms: multilinear restriction for `ρ(t/λ) E g` over all times (`exists_broad`) | 2026-12-23T03:30:45-05:00
+done | F5d (§11 (iii); `apply-decoupling`) | narrow term by cylindrical decoupling, inside `broad_narrow` | 2026-12-23T03:26:48-05:00
+done | F5e (§11 (C), (v); `eq:Qind`) | finiteness, induction on λ, `UnitLocalSmoothing n p₁` with `p₁` slightly above `p_*`, `thm_1_6` | 2026-12-23T04:00:03-05:00
+done | F5-N (§11 (i),(iii)) | broad/narrow step `Auto.Sec8Narrow.broad_narrow`: decoupled coarse caps, small error, transverse tuples | 2026-12-23T03:23:05-05:00
+proved | F6a | kernel L^1 bound C λ^{n/2}, Young, frequency multiplier bound (Sec8Reduction) | 2026-12-23T01:09:48-05:00
+proved | F7a-i (§8) | nonstationary tail of the kernel and globalisation in x by averaging over centres, uniformly in the class (`exists_global`) | 2026-12-23T01:09:48-05:00
+proved | F7a-ii (§8) | affine normalisation at a point of the annulus, rescaled phases in the class, estimate for a small frequency ball (`exists_cap`) | 2026-12-23T01:41:48-05:00
+proved | F6b | interpolation of the annular operator between p_1 and L^∞ (all p ≥ p_1) (`exists_annulus_ge`) | 2026-12-23T02:13:38-05:00
+proved | F7a-iii (§8, `170713a.4`) | finite cover and partition of the frequency annulus (`exists_annulus`) | 2026-12-23T02:08:24-05:00
+proved | F7b-i (§8, `170713a.2`) | parabolic scaling to frequency 2^j | 2026-12-23T02:41:31-05:00
+proved | F7b-ii | low frequencies | 2026-12-23T02:41:31-05:00
+proved | §1, Thm 1.6 (`180320thm1.6`) | summation over frequencies: local smoothing into `W^{β+ε,p}` (`Auto.thm_1_6`, from `Auto.thm_1_6_of_unit` and `Auto.exists_unitLocalSmoothing`) | 2026-12-23T04:38:03-05:00

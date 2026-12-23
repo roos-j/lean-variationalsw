@@ -60,3 +60,6 @@ automation/raw.md
 
 # Claude Code session lock files.
 *.lock
+
+# Source material is kept local.
+sources/
